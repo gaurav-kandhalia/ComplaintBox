@@ -11,4 +11,25 @@ const validateComplaint = (req, res, next) => {
   next();
 };
 
-module.exports = { validateComplaint };
+
+// ... keep your existing validateComplaint function above ...
+
+const validateStatusUpdate = (req, res, next) => {
+  const { status } = req.body;
+  const allowedStatuses = ['Pending', 'Resolved'];
+
+  if (!status || !allowedStatuses.includes(status)) {
+    return res.status(400).json({
+      success: false,
+      message: "Status must be either 'Pending' or 'Resolved'.",
+    });
+  }
+
+  next();
+};
+
+module.exports = {
+  validateComplaint,
+  validateStatusUpdate,
+};
+

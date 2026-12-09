@@ -24,7 +24,31 @@ const getComplaints = async (req, res, next) => {
   }
 };
 
+const updateStatus = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const { status } = req.body;
+
+    const updatedComplaint = await complaintService.changeComplaintStatus(id, status);
+
+    if (!updatedComplaint) {
+      return res.status(404).json({
+        success: false,
+        message: 'Complaint not found.',
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      data: updatedComplaint,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 module.exports = {
   createComplaint,
   getComplaints,
+    updateStatus,
 };

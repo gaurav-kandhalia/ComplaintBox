@@ -8,7 +8,17 @@ const getAllComplaints = async () => {
   return await Complaint.find().sort({ createdAt: -1 });
 };
 
+const updateComplaintStatus = async (id, status) => {
+  return await Complaint.findByIdAndUpdate(
+    id,
+    { status },
+    { new: true, runValidators: true }
+  );
+};
+
 module.exports = {
   createComplaint,
   getAllComplaints,
+    updateComplaintStatus,
 };
+

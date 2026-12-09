@@ -2,7 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const morgan = require('morgan');
 const complaintRoutes = require('./routes/complaint.routes');
-// const errorHandler = require('./middlewares/error.middleware');
+const errorHandler = require('./middlewares/err.middleware');
 
 const app = express();
 
@@ -15,6 +15,6 @@ app.use(morgan('dev'));
 app.use('/api/v1/complaints', complaintRoutes);
 
 // Global Error Handler
-// app.use(errorHandler);
+app.use(errorHandler);
 
 module.exports = app;
