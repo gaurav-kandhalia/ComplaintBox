@@ -2,6 +2,7 @@ const complaintService = require('../services/complaint.service');
 
 const createComplaint = async (req, res, next) => {
   try {
+
     const complaint = await complaintService.submitComplaint(req.body);
     res.status(201).json({
       success: true,
