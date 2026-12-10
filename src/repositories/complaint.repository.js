@@ -16,9 +16,17 @@ const updateComplaintStatus = async (id, status) => {
   );
 };
 
+const deleteComplaintById = async (id) => {
+  return await Complaint.findByIdAndDelete(id);
+};
+
 module.exports = {
   createComplaint,
   getAllComplaints,
     updateComplaintStatus,
+    deleteComplaintById,
 };
+
+
+
 

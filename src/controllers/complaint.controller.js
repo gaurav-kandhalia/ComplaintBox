@@ -47,8 +47,31 @@ const updateStatus = async (req, res, next) => {
   }
 };
 
+const deleteComplaint = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const deletedComplaint = await complaintService.removeComplaint(id);
+
+    if (!deletedComplaint) {
+      return res.status(404).json({
+        success: false,
+        message: 'Complaint not found.',
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      message: 'Complaint deleted successfully.',
+      data: deletedComplaint,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 module.exports = {
   createComplaint,
   getComplaints,
     updateStatus,
+    deleteComplaint,
 };
