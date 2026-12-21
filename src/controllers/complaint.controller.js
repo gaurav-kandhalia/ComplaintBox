@@ -15,7 +15,13 @@ const createComplaint = async (req, res, next) => {
 
 const getComplaints = async (req, res, next) => {
   try {
-    const complaints = await complaintService.fetchComplaints();
+    const { status, floor, search } = req.query;
+    const complaints = await complaintService.fetchComplaints({
+      status,
+      floor,
+      search,
+    });
+
     res.status(200).json({
       success: true,
       data: complaints,

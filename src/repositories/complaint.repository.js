@@ -4,8 +4,8 @@ const createComplaint = async (data) => {
   return await Complaint.create(data);
 };
 
-const getAllComplaints = async () => {
-  return await Complaint.find().sort({ createdAt: -1 });
+const getAllComplaints = async (query = {}) => {
+  return await Complaint.find(query).sort({ createdAt: -1 });
 };
 
 const updateComplaintStatus = async (id, status) => {

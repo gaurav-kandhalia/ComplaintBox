@@ -5,10 +5,10 @@ const path = require('path');
 const complaintRoutes = require('./routes/complaint.routes');
 const errorHandler = require('./middlewares/err.middleware');
 const adminRoutes = require('./routes/admin.routes');
-const seedAdmin = require('./utils/seedAdmin');
+// const seedAdmin = require('./utils/seedAdmin');
 
-// Seed default admin user
-seedAdmin();
+// // Seed default admin user
+// seedAdmin();
 
 const app = express();
 
